@@ -34,6 +34,7 @@ import {
   TextAlignStartIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import Highlighter from "react-highlight-words";
 import { rcompare, valid } from "semver";
 
 async function fetchListing(url: RequestInfo | URL, init?: RequestInit) {
@@ -172,19 +173,30 @@ function PackageListView({
 
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="flex items-center justify-between gap-2">
-                  <span className="truncate font-medium">
-                    {manifest.displayName}
-                  </span>
+                  <Highlighter
+                    className="truncate font-medium"
+                    searchWords={[query.trim()]}
+                    textToHighlight={manifest.displayName}
+                    autoEscape
+                  />
                   <Badge variant="outline" className="shrink-0">
                     {manifest.version}
                   </Badge>
                 </span>
-                <span className="truncate font-mono text-xs text-muted-foreground">
-                  {id}
-                </span>
-                <span className="line-clamp-2 text-sm font-normal text-muted-foreground">
-                  {manifest.description}
-                </span>
+                <Highlighter
+                  className="truncate font-mono text-xs text-muted-foreground"
+                  searchWords={[query.trim()]}
+                  textToHighlight={id}
+                  autoEscape
+                />
+                {manifest.description && (
+                  <Highlighter
+                    className="line-clamp-2 text-sm font-normal text-muted-foreground"
+                    searchWords={[query.trim()]}
+                    textToHighlight={manifest.description}
+                    autoEscape
+                  />
+                )}
               </span>
 
               <ChevronRightIcon className="shrink-0 text-muted-foreground" />
