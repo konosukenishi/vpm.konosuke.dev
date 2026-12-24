@@ -1,4 +1,5 @@
 import CopyableInput from "@/components/CopyableInput.tsx";
+import { PackagesSheet } from "@/components/PackagesSheet.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { PlusIcon } from "lucide-react";
 
@@ -30,6 +31,8 @@ export default function App() {
           Add to VCC
         </Button>
       </div>
+
+      <PackagesSheet listingUrl={listingUrl} />
     </main>
   );
 }
