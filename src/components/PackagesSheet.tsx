@@ -96,7 +96,7 @@ export function PackagesSheet({ listingUrl }: { listingUrl: string }) {
         View packages
       </SheetTrigger>
 
-      <SheetContent className="overflow-hidden">
+      <SheetContent className="overflow-hidden data-[side=right]:w-full">
         {error ? (
           <PackageListError />
         ) : !listing ? (
