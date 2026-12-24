@@ -21,6 +21,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 import {
   type VRChatRepoListing,
   VRChatRepoListingSchema,
@@ -96,20 +97,68 @@ export function PackagesSheet({ listingUrl }: { listingUrl: string }) {
       </SheetTrigger>
 
       <SheetContent className="overflow-hidden">
-        {listing &&
-          (selectedPackageId ? (
-            <PackageDetailView
-              versions={listing.packages[selectedPackageId].versions}
-              onBack={() => setSelectedPackageId(undefined)}
-            />
-          ) : (
-            <PackageListView
-              packages={listing.packages}
-              onSelect={setSelectedPackageId}
-            />
-          ))}
+        {error ? (
+          <PackageListError />
+        ) : !listing ? (
+          <PackageListSkeleton />
+        ) : selectedPackageId ? (
+          <PackageDetailView
+            versions={listing.packages[selectedPackageId].versions}
+            onBack={() => setSelectedPackageId(undefined)}
+          />
+        ) : (
+          <PackageListView
+            packages={listing.packages}
+            onSelect={setSelectedPackageId}
+          />
+        )}
       </SheetContent>
     </Sheet>
+  );
+}
+
+function PackageListSkeleton() {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <SheetHeader className="gap-4">
+        <SheetTitle>Packages</SheetTitle>
+        <Skeleton className="h-9 w-full" />
+      </SheetHeader>
+
+      <div className="overflow-hidden px-4">
+        {Array.from({ length: 5 }, (_, index) => (
+          <div key={index} className="flex items-center gap-3 px-4 py-3">
+            <Skeleton className="size-9 shrink-0 rounded-md" />
+
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <Skeleton className="h-4 w-2/5" />
+                <Skeleton className="h-5 w-12 rounded-full" />
+              </div>
+              <Skeleton className="h-3 w-3/5" />
+              <Skeleton className="h-3 w-full" />
+              <Skeleton className="h-3 w-4/5" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PackageListError() {
+  return (
+    <>
+      <SheetHeader>
+        <SheetTitle>Packages</SheetTitle>
+      </SheetHeader>
+      <p
+        role="alert"
+        className="grid flex-1 place-items-center text-sm text-destructive"
+      >
+        Failed to load packages.
+      </p>
+    </>
   );
 }
 
