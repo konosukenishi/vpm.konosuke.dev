@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# vpm.konosuke.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My VRChat Package Manager (VPM) repository, built with [OpenVPM](https://github.com/openvpm/compose).
 
-Currently, two official plugins are available:
+OpenVPM Compose collects packages from GitHub Releases and resolves their Unity Package Manager (UPM) dependencies. It writes the package ZIPs and VPM index (`index.json`) to `dist/` for deployment alongside the site.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built with React, TypeScript, Tailwind CSS, and shadcn/ui. Hosted on Cloudflare Workers.
 
-## React Compiler
+[Visit vpm.konosuke.dev](https://vpm.konosuke.dev)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<p align="center">
+  <img src="docs/images/screenshot.png" alt="Screenshot of the Konosuke VPM Listing" width="360" />
+</p>
 
-## Expanding the Oxlint configuration
+## Development
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Use Node.js 26 and the pnpm version specified in `package.json`.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```bash
+pnpm build    # Build for production
+pnpm preview  # Preview the production build
+```
+
+On pushes to `main`, GitHub Actions builds the site and deploys it alongside the generated repository to Cloudflare Workers.
