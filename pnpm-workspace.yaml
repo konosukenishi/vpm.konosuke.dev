@@ -1,2 +1,3 @@
 allowBuilds:
   "@openvpm/schema@git+https://github.com/openvpm/schemas.git": true
+  workerd: true
