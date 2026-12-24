@@ -33,7 +33,7 @@ import {
   SearchIcon,
   TextAlignStartIcon,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Highlighter from "react-highlight-words";
 import { rcompare, valid } from "semver";
 
@@ -121,6 +121,26 @@ function PackageListView({
   onSelect: (packageId: string) => void;
 }) {
   const [query, setQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        !event.shiftKey &&
+        !event.altKey &&
+        event.key.toLowerCase() === "f"
+      ) {
+        event.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 motion-safe:animate-in motion-safe:fade-in-50 motion-safe:slide-in-from-left-2 motion-safe:duration-200 motion-safe:ease-out">
@@ -128,6 +148,7 @@ function PackageListView({
         <SheetTitle>Packages</SheetTitle>
         <InputGroup>
           <InputGroupInput
+            ref={searchInputRef}
             type="search"
             placeholder="Search packages..."
             aria-label="Search packages"
