@@ -298,7 +298,7 @@ function PackageDetailView({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 motion-safe:animate-in motion-safe:fade-in-50 motion-safe:slide-in-from-right-2 motion-safe:duration-200 motion-safe:ease-out">
-      <SheetHeader className="flex-row items-center gap-1 pr-12">
+      <SheetHeader className="flex-row items-center gap-3 pr-12">
         <Button
           variant="ghost"
           size="icon"
@@ -307,7 +307,15 @@ function PackageDetailView({
         >
           <ArrowLeftIcon />
         </Button>
-        <SheetTitle className="truncate">{manifest.displayName}</SheetTitle>
+        <div className="flex min-w-0 items-center gap-2">
+          <Avatar
+            name={manifest.displayName}
+            shape="square"
+            className="size-6"
+            aria-hidden="true"
+          />
+          <SheetTitle className="truncate">{manifest.displayName}</SheetTitle>
+        </div>
       </SheetHeader>
 
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 text-sm">
